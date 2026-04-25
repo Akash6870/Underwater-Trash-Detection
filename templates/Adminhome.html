@@ -1,0 +1,132 @@
+{% include 'adminheader.html' %}
+
+<style>
+    /* Hero Section with high-impact background */
+    .admin-hero {
+        background: linear-gradient(rgba(0, 40, 80, 0.7), rgba(0, 20, 40, 0.7)),  url("/static/common/assets/img/profile/Gemini_Generated_Image_zcyup5zcyup5zcyu.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* Parallax effect */
+        color: white;
+        padding: 80px 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .info-icon {
+        color: #4e73df;
+        margin-bottom: 15px;
+    }
+    
+    .card-title-marine {
+        font-weight: 700;
+        color: #2e59d9;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .hover-card:hover {
+        transform: scale(1.02);
+        transition: 0.3s ease;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <div class="admin-hero text-center shadow">
+        <h1 class="display-4 font-weight-bold">Ocean Preservation Portal</h1>
+        <p class="lead">Understanding the Global Impact of Marine Pollution</p>
+        <hr class="my-4 border-light" style="width: 10%;">
+        <p class="small text-uppercase tracking-wider">Marine Monitor Administrator Command Center</p>
+    </div>
+
+    
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow h-100 hover-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-exclamation-circle fa-3x info-icon"></i>
+                    <h5 class="card-title-marine">The Plastic Crisis</h5>
+                    <p class="text-gray-600 small">Over 8 million metric tons of plastic enter our oceans every year. Unlike organic waste, plastic never truly disappears; it simply breaks down into microplastics that enter the food chain, affecting both marine life and human health.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow h-100 hover-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-skull-crossbones fa-3x info-icon"></i>
+                    <h5 class="card-title-marine">Ghost Gear Impact</h5>
+                    <p class="text-gray-600 small">Abandoned, lost, or discarded fishing gear (ALDFG) is the most harmful form of marine debris. It continues to "fish" on its own for decades, trapping sea turtles, dolphins, and damaging sensitive coral reef structures.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow h-100 hover-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-robot fa-3x info-icon"></i>
+                    <h5 class="card-title-marine">AI for the Oceans</h5>
+                    <p class="text-gray-600 small">By using YOLO-based deep learning, we automate the identification of debris in low-visibility environments. This data allows for targeted cleanup, making environmental restoration 10x more efficient than manual surveying.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-primary text-white">
+                    <h6 class="m-0 font-weight-bold">Environmental Decomposition Timeline</h6>
+                </div>
+                <div class="card-body">
+                    <p class="text-gray-600">Estimated time for materials to break down in a marine environment:</p>
+                    
+                    <h4 class="small font-weight-bold">Plastic Bottles <span class="float-right">450 Years</span></h4>
+                    <div class="progress mb-4">
+                        <div class="progress-bar bg-danger" role="progressbar" style="width: 90%"></div>
+                    </div>
+                    
+                    <h4 class="small font-weight-bold">Aluminum Cans <span class="float-right">200 Years</span></h4>
+                    <div class="progress mb-4">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 60%"></div>
+                    </div>
+                    
+                    <h4 class="small font-weight-bold">Nylon Fishing Nets <span class="float-right">600 Years</span></h4>
+                    <div class="progress mb-4">
+                        <div class="progress-bar bg-dark" role="progressbar" style="width: 100%"></div>
+                    </div>
+                    
+                    <h4 class="small font-weight-bold">Cigarette Filters <span class="float-right">10-12 Years</span></h4>
+                    <div class="progress">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 20%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 mb-4">
+            <div class="card bg-gradient-primary text-white shadow mb-4">
+                <div class="card-body">
+                    <h5 class="font-weight-bold">Administrator's Mission</h5>
+                    <p class="mb-0 small italic">"The greatest threat to our planet is the belief that someone else will save it."</p>
+                    <footer class="blockquote-footer text-white small mt-1">Robert Swan</footer>
+                    <hr class="border-light">
+                    <p class="small">As an administrator, you are the bridge between advanced AI detection and real-world environmental action. Every agent you manage and every report you validate helps restore the balance of our local Kerala coastline.</p>
+                </div>
+            </div>
+            
+            <div class="card shadow border-left-info">
+                <div class="card-body">
+                    <h6 class="font-weight-bold text-info"><i class="fas fa-info-circle"></i> Quick Fact</h6>
+                    <p class="text-muted small mb-0">Corals are sensitive animals. When plastic debris smothers a reef, it prevents photosynthesis in the algae living within the coral, leading to rapid bleaching and the death of the entire ecosystem.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% include 'adminfooter.html' %}

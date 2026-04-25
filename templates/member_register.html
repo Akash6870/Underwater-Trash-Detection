@@ -1,0 +1,276 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Member Registration | DeepClean AI</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Marine gradient background */
+            background: linear-gradient(135deg, #001b3a 0%, #003366 100%);
+            color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container1 {
+            width: 500px;
+            margin: 60px auto;
+            /* Deep sea container color */
+            background: rgba(255, 255, 255, 0.05);
+            padding: 35px;
+            border-radius: 15px;
+            /* Teal glow effect */
+            box-shadow: 0 8px 32px 0 rgba(0, 128, 128, 0.37);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d4ff; /* Aqua Accent */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        label {
+            font-weight: 500;
+            display: block;
+            margin-top: 15px;
+            color: #b0c4de; /* Steel Blue for readability */
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #008080;
+            background: #001b3a;
+            color: white;
+            box-sizing: border-box;
+        }
+        /* Style for the date and file inputs to match */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+        input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+        }
+        /* Validation Styling */
+        input:invalid:not(:placeholder-shown) {
+            border-color: #ff4d4d;
+        }
+        .gender {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            background: rgba(0, 128, 128, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .gender label {
+            margin-top: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .gender input {
+            width: auto;
+            margin-right: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 30px;
+            /* Marine Teal Button */
+            background: #008080;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background: #00d4ff;
+            color: #001b3a;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+        ::placeholder {
+            color: #4682b4;
+        }
+        /* Helper text for password */
+        .error-hint {
+            font-size: 12px;
+            color: #00d4ff;
+            margin-top: 5px;
+            display: none;
+        }
+         /* Message Styling */
+        .green { color: #2ecc71; font-weight: bold; }
+        .red { color: #e74c3c; font-weight: bold; }
+
+        /* 1. Translucent Sticky Header Fix */
+        #header {
+            background: rgba(0, 27, 58, 0.95) !important; /* Slightly more opaque for better readability */
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3) !important;
+            
+            /* CRITICAL FIXES */
+            position: sticky;
+            top: 0;
+            z-index: 9999 !important; /* Ensures it is always on top of the table */
+            width: 100%;
+        }
+
+        /* 2. Page Wrapper Fix */
+        /* This prevents the table from touching the very top of the screen */
+        .container {
+            padding-top: 20px;
+            position: relative;
+            z-index: 1; /* Keeps the content at a lower stack level than the header */
+        }
+
+        /* 3. Table Shadow Adjustment */
+        table {
+            /* ... your existing styles ... */
+            /* Ensure the shadow doesn't bleed over the header inappropriately */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+{% include 'publicheader.html' %}
+
+<body>
+
+<div class="container1">
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{% if message.tags == 'success' %}green {% else %} red {% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <h2>Member Registration</h2>
+
+    <form action="#" method="post" enctype="multipart/form-data" id="registrationForm">
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" id="pass" placeholder="Enter password" required>
+        <div id="passHint" class="error-hint">Must be 8+ chars, include a number and special char.</div>
+
+        <label>Name</label>
+        <input type="text" name="name" id="userName" pattern="[A-Za-z\s]+" title="Name should only contain letters" placeholder="Enter Name" required>
+
+        <label>Gender</label>
+        <div class="gender">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+
+        <label>Date of Birth</label>
+        <input type="date" name="dob" required>
+
+        <label>Email</label>
+        <input type="email" name="email" id="userEmail" placeholder="jo@gmail.com" required>
+
+        <label>Phone</label>
+        <input type="tel" name="phone" id="userPhone" pattern="[0-9]{10}" placeholder="10-digit number" title="Please enter a 10-digit phone number" required>
+
+        <label>Photo</label>
+        <input type="file" name="photo" accept="image/*" required>
+
+        <label>Place</label>
+        <input type="text" name="place" required>
+
+        <label>District</label>
+        <input type="text" name="district" required>
+
+        <label>State</label>
+        <input type="text" name="state" required>
+
+        <label>PIN Code</label>
+        <input type="text" name="pin" pattern="[0-9]{6}" placeholder="6-digit PIN" title="Please enter a 6-digit PIN code" required>
+        
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('registrationForm');
+    const passwordInput = document.getElementById('pass');
+    const passHint = document.getElementById('passHint');
+
+    // Password validation (8+ chars, special char, and number)
+    passwordInput.addEventListener('input', function() {
+        const val = this.value;
+        const hasNumber = /\d/.test(val);
+        const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(val);
+        const hasLength = val.length >= 8;
+
+        if (hasNumber && hasSpecial && hasLength) {
+            this.setCustomValidity("");
+            passHint.style.display = "none";
+        } else {
+            this.setCustomValidity("Password needs 8+ characters, a number, and a special character.");
+            passHint.style.display = "block";
+        }
+    });
+
+    form.addEventListener('submit', function(e) {
+        // Clear all previous custom validities to re-check
+        const allInputs = form.querySelectorAll('input');
+        
+        allInputs.forEach(input => {
+            // Check for empty fields
+            if (!input.value && input.type !== "radio") {
+                input.setCustomValidity("This field is required.");
+            } else if (input.id === "userName") {
+                // Name validation (No numbers)
+                const nameRegex = /^[A-Za-z\s]+$/;
+                if (!nameRegex.test(input.value)) {
+                    input.setCustomValidity("Name cannot contain numbers.");
+                } else {
+                    input.setCustomValidity("");
+                }
+            } else if (input.id === "userPhone") {
+                // Phone validation (10 digits)
+                if (input.value.length !== 10 || isNaN(input.value)) {
+                    input.setCustomValidity("Please enter exactly 10 digits.");
+                } else {
+                    input.setCustomValidity("");
+                }
+            } else if (input.id === "userEmail") {
+                // Email validation (Basic format check)
+                if (!input.value.includes("@") || !input.value.includes(".")) {
+                    input.setCustomValidity("Please enter a valid email address.");
+                } else {
+                    input.setCustomValidity("");
+                }
+            } else {
+                // Reset for others if they are filled
+                if (input.value) input.setCustomValidity("");
+            }
+        });
+
+        // If any input is invalid, report it (this triggers the "pop" message)
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            e.preventDefault();
+        }
+    });
+
+    // Clear message as user types
+    form.addEventListener('input', function(e) {
+        if (e.target.id !== "pass") {
+            e.target.setCustomValidity("");
+        }
+    });
+</script>
+
+{% include 'publicfooter.html' %}
+</body>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Agent Dashboard - Marine Monitor</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link href="/static/common/assets/img/favicon.png" rel="icon">
+  <link href="/static/common/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="/static/common/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/common/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/common/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/common/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="/static/common/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <link href="/static/common/assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* --- MARINE LOGOUT STYLING --- */
+    .marine-overlay {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 12, 24, 0.9); /* Deep Trench Blue */
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .marine-box {
+      background: rgba(0, 51, 102, 0.5); /* Semi-transparent depth blue */
+      margin: 15% auto;
+      padding: 40px 20px;
+      border: 1px solid rgba(0, 212, 255, 0.4); /* Cyan glow */
+      width: 90%;
+      max-width: 420px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+      animation: marine-float 4s ease-in-out infinite;
+    }
+
+    @keyframes marine-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .marine-box h4 {
+      color: #00d4ff; /* Bioluminescent Cyan */
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .marine-box p {
+      color: #c9d6df;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .marine-btn-container {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .marine-btn-cancel {
+      background: transparent;
+      color: #00d4ff;
+      border: 1px solid #00d4ff;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .marine-btn-cancel:hover {
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .marine-btn-logout {
+      background: #00d4ff;
+      color: #000c18 !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    }
+
+    .marine-btn-logout:hover {
+      background: #ffffff;
+      box-shadow: 0 0 25px #00d4ff;
+      color: #000c18 !important;
+    }
+
+    .logout-link {
+      color: #00d4ff !important;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'agent' %}">Home</a></li>
+          <li><a href="{% url 'agentprofile' %}">Profile</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="javascript:void(0);" onclick="openMarineLogout()" class="logout-link">Logout</a>
+      </div>
+
+    </div>
+  </header>
+
+  <div id="marineLogoutModal" class="marine-overlay" onclick="closeMarineLogout()">
+    <div class="marine-box" onclick="event.stopPropagation()">
+      <div class="mb-3">
+        <i class="bi bi-shield-lock-fill" style="font-size: 40px; color: #00d4ff;"></i>
+      </div>
+      <h4>Mission Complete?</h4>
+      <p>Are you sure you want to end your underwater surveillance mission and return to the surface?</p>
+      
+      <div class="marine-btn-container">
+        <button class="marine-btn-cancel" onclick="closeMarineLogout()">STAY DOWN</button>
+        <a href="{% url 'logout' %}" class="marine-btn-logout">RETURN TO SURFACE</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openMarineLogout() {
+      document.getElementById('marineLogoutModal').style.display = 'block';
+    }
+
+    function closeMarineLogout() {
+      document.getElementById('marineLogoutModal').style.display = 'none';
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === "Escape") {
+        closeMarineLogout();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

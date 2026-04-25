@@ -1,0 +1,147 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Send Feedback | DeepClean AI</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Consistent Marine Gradient to match your project theme */
+            background: linear-gradient(135deg, #001b3a 0%, #003366 100%);
+            color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 480px;
+            margin: 60px auto;
+            /* Glassmorphism effect consistent with your other portal pages */
+            background: rgba(255, 255, 255, 0.05);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 128, 128, 0.37);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00d4ff; /* Aqua Accent highlight */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            /* Added a subtle highlight for the heading */
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+            color: #b0c4de; /* Steel Blue Labels for readability */
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #008080; /* Teal Border */
+            background: rgba(0, 27, 58, 0.8);
+            color: white;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        /* Styling for the dropdown options */
+        select option {
+            background: #001b3a;
+            color: white;
+        }
+
+        textarea:focus, select:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 30px;
+            /* Marine Teal to represent positive feedback and ecosystem growth */
+            background: #008080;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+         /* Message Styling */
+        .green { color: #2ecc71; font-weight: bold; text-align: center; }
+        .red { color: #e74c3c; font-weight: bold; text-align: center; }
+        
+
+        button:hover {
+            background: #00d4ff;
+            color: #001b3a;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Placeholder color for dark theme */
+        ::placeholder {
+            color: #4682b4;
+        }
+    </style>
+</head>
+
+{% include 'memberheader.html' %}
+<body>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{% if message.tags == 'success' %}green {% else %} red {% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+<div class="container">
+    <h2>Send Feedback</h2>
+
+    <form action="#" method="post">
+        {% csrf_token %}
+
+        <label>Review</label>
+        <textarea name="review" placeholder="Share your experience with our detection system or cleanup agents..." required></textarea>
+
+        <label>Rating</label>
+        <select name="rating" required>
+            <option value="">-- Select Rating --</option>
+            <option value="1">⭐ 1 - Poor</option>
+            <option value="2">⭐⭐ 2 - Fair</option>
+            <option value="3">⭐⭐⭐ 3 - Good</option>
+            <option value="4">⭐⭐⭐⭐ 4 - Excellent</option>
+            <option value="5">⭐⭐⭐⭐⭐ 5 - Exceptional</option>
+        </select>
+
+        <input type="hidden" name="date" value="2026-01-23">
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+{% include 'memberfooter.html' %}
+</body>

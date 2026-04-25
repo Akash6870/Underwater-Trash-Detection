@@ -1,0 +1,165 @@
+{% include 'publicheader.html' %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Underwater Trash Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #001b3a;
+            --ocean-teal: #008080;
+            --aqua-accent: #00d4ff;
+            --soft-white: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--soft-white);
+            color: #333;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--deep-blue);
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(0, 27, 58, 0.8), rgba(0, 27, 58, 0.8)), 
+                        url('https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Section Styling */
+        .section-padding { padding: 80px 0; }
+        
+        .mission-box {
+            background: white;
+            border-left: 5px solid var(--ocean-teal);
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+
+        .tech-card {
+            background: var(--deep-blue);
+            color: white;
+            border: none;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .tech-card:hover { transform: translateY(-10px); }
+
+        .accent-text { color: var(--ocean-teal); }
+
+        /* Icon styling */
+        .module-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--aqua-accent);
+        }
+
+        footer {
+            background: var(--deep-blue);
+            color: white;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="about-hero">
+        <div class="container">
+            <h1 class="display-3">Restoring the Deep</h1>
+            <p class="lead">AI-Powered Intelligence for a Debris-Free Ocean</p>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Our Vision</h2>
+                    <p>Marine pollution is a critical environmental issue[cite: 3]. Underwater trash poses significant threats to aquatic life, ecosystems, and human activities[cite: 3]. Our system aims to assist in real-time marine cleanup efforts and support environmental monitoring[cite: 7].</p>
+                    <div class="mission-box mt-4">
+                        <p style="color: #001b3a;" class="mb-0 italic">"We provide the tools needed to combat the global underwater waste crisis and protect life beneath the waves."</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&q=80&w=800" alt="Ocean Plastic" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container text-center">
+            <h2 class="mb-5">The Technology</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card tech-card p-4">
+                        <div class="module-icon">🔍</div>
+                        <h3>Detection</h3>
+                        <p>Leveraging deep learning (YOLOv5/v8) to detect and localize trash in underwater images[cite: 13].</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card tech-card p-4">
+                        <div class="module-icon">⚙️</div>
+                        <h3>Processing</h3>
+                        <p>Using color correction and contrast enhancement to improve quality in low-visibility conditions[cite: 15, 20].</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card tech-card p-4">
+                        <div class="module-icon">🚢</div>
+                        <h3>Action</h3>
+                        <p>Outputting data for robotic pickup systems or human-aided cleanup missions[cite: 16].</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5">System Advantages</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">✔️ Faster and more accurate identification of debris[cite: 18].</li>
+                        <li class="list-group-item">✔️ Reduced dependency on human divers and lower costs[cite: 18].</li>
+                        <li class="list-group-item">✔️ Improved safety in hazardous environments[cite: 19].</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">✔️ Systematic monitoring of pollution trends[cite: 21].</li>
+                        <li class="list-group-item">✔️ Modular design for easy robotic integration[cite: 22].</li>
+                        <li class="list-group-item">✔️ Automated analytics for waste management[cite: 21].</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Underwater Trash Detection Project. All Rights Reserved.</p>
+            <p><small>Built with Python (Django), HTML, CSS, and Bootstrap.</small></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

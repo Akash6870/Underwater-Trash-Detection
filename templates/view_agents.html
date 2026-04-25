@@ -1,0 +1,148 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Available Cleanup Agents | DeepClean AI</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Consistent Marine Gradient used across the portal */
+            background: linear-gradient(135deg, #001b3a 0%, #003366 100%);
+            color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 95%;
+            margin: 40px auto;
+            /* Glassmorphism effect for a high-tech AI feel */
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 128, 128, 0.3);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d4ff; /* Aqua highlight */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px; /* spacing between rows */
+            font-size: 14px;
+        }
+
+        th {
+            background: #008080; /* Marine Teal for headers */
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px;
+            border: none;
+        }
+
+        /* Styling table corners */
+        th:first-child { border-radius: 8px 0 0 8px; }
+        th:last-child { border-radius: 0 8px 8px 0; }
+
+        td {
+            background: rgba(0, 27, 58, 0.6);
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+            border-top: 1px solid rgba(0, 128, 128, 0.3);
+            border-bottom: 1px solid rgba(0, 128, 128, 0.3);
+        }
+
+        /* Row background for a modern look */
+        tr:hover td {
+            background: rgba(0, 128, 128, 0.2);
+            transition: 0.3s;
+        }
+
+        img {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-success {
+            padding: 8px 16px;
+            background: #00d4ff; /* Aqua Button */
+            color: #001b3a;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+
+{% include 'memberheader.html' %}
+
+<body>
+<div class="container">
+   <h2>Agent Directory</h2>
+
+   <table>
+       <thead>
+           <tr>
+               <th style="text-align: center;">Photo</th>
+               <th style="text-align: center;">Name</th>
+               <th style="text-align: center;">Gender</th>
+               <th style="text-align: center;">DOB</th>
+               <th style="text-align: center;">Email</th>
+               <th style="text-align: center;">Phone</th>
+               <th style="text-align: center;">Place</th>
+               <th style="text-align: center;">District</th>
+               <th style="text-align: center;">State</th>
+               <th style="text-align: center;">Pin</th>
+               <th style="text-align: center;">Action</th>
+           </tr>
+       </thead>
+       <tbody>
+           {% for i in agents %}
+           <tr>
+               <td><img src="{{i.photo.url}}" alt="Agent Photo"></td>
+               <td>{{i.name}}</td>
+               <td>{{i.gender}}</td>
+               <td>{{i.dob}}</td>
+               <td style="color: #00d4ff;">{{i.email}}</td>
+               <td>{{i.phone}}</td>
+               <td>{{i.place}}</td>
+               <td>{{i.district}}</td>
+               <td>{{i.state}}</td>
+               <td>{{i.pin}}</td>
+               <td><a href="{% url 'image_upload' i.id %}" class="btn btn-success">Send Request</a></td>
+           </tr>
+           {% endfor %}
+       </tbody>
+   </table>
+</div>
+
+{% include 'memberfooter.html' %}
+</body>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Marine Debris Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #003366 0%, #001b3a 100%);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #f8f9fa;
+        }
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+        .upload-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 350px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .upload-box:hover {
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+        }
+        h2.h {
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 30px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #00d4ff;
+            color: #001b3a;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+        button:hover {
+            background: #ffffff;
+            box-shadow: 0 0 20px #00d4ff;
+            transform: translateY(-2px);
+        }
+        .green { color: #2ecc71; font-weight: bold; }
+        .red   { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+
+{% include 'memberheader.html' %}
+
+<body>
+    <div class="main-wrapper">
+        <center>
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="{% if message.tags == 'success' %}green{% else %}red{% endif %}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="upload-box">
+                <h2 class="h">Surveillance Scan</h2>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="file" name="image" accept="image/*" required>
+                    <button type="submit">Initialize Detection</button>
+                </form>
+            </div>
+        </center>
+    </div>
+
+{% include 'memberfooter.html' %}
+</body>
+</html>

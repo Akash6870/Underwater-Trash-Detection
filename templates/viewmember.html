@@ -1,0 +1,200 @@
+{% include 'agentheader.html' %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Members | DeepClean AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #003366 0%, #001b3a 100%);
+      margin: 0;
+      padding-top: 100px;
+      color: #f8f9fa;
+      min-height: 100vh;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 26px;
+      color: #00d4ff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px rgba(0,212,255,0.4);
+    }
+    .section-label {
+      text-align: center;
+      color: #8899aa;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+    .table-container {
+      width: 92%;
+      max-width: 1200px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      margin-bottom: 60px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: rgba(0,128,128,0.6);
+      color: #00d4ff;
+      padding: 15px;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1px;
+      font-weight: 600;
+      text-align: center;
+    }
+    th:first-child { border-radius: 10px 0 0 0; }
+    th:last-child  { border-radius: 0 10px 0 0; }
+    td {
+      padding: 14px 15px;
+      text-align: center;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #e0e0e0;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0,212,255,0.05); transition: 0.3s; }
+
+    img.member-photo {
+      width: 55px; height: 55px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00d4ff;
+      box-shadow: 0 0 10px rgba(0,212,255,0.3);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    img.member-photo:hover { transform: scale(1.12); }
+
+    .no-data {
+      text-align: center;
+      font-style: italic;
+      color: #a0a0a0;
+      padding: 40px;
+      font-size: 1rem;
+    }
+
+    /* Image preview modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.85);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .image-modal-inner { position: relative; display: inline-block; }
+    #modalImage {
+      max-width: 80vw; max-height: 80vh;
+      border-radius: 14px;
+      border: 2px solid #00d4ff;
+      display: block;
+      box-shadow: 0 0 50px rgba(0,212,255,0.2);
+    }
+    .img-close-btn {
+      position: absolute;
+      top: -13px; right: -13px;
+      background: #00d4ff; color: #001b3a;
+      border: none; border-radius: 50%;
+      width: 30px; height: 30px;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; line-height: 30px;
+      text-align: center;
+    }
+    .img-close-btn:hover { background: #fff; }
+  </style>
+</head>
+<body>
+
+<h2>All Members</h2>
+<p class="section-label">Registered members on the platform</p>
+
+<div class="table-container">
+  {% if members %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Photo</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Place</th>
+        <th>District</th>
+        <th>State</th>
+        <th>PIN</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in members %}
+      <tr>
+        <td style="color:#8899aa;">{{ forloop.counter }}</td>
+        <td>
+          {% if m.photo %}
+            <img class="member-photo" src="{{ m.photo.url }}" onclick="openImageModal(this.src)" title="Click to preview">
+          {% else %}
+            <div style="width:55px;height:55px;border-radius:50%;background:rgba(0,212,255,0.1);border:2px solid rgba(0,212,255,0.3);display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;">👤</div>
+          {% endif %}
+        </td>
+        <td style="font-weight:600;">{{ m.name }}</td>
+        <td style="color:#b0c4de;">{{ m.gender|title }}</td>
+        <td style="color:#b0c4de;">{{ m.email }}</td>
+        <td>{{ m.phone }}</td>
+        <td>{{ m.place }}</td>
+        <td>{{ m.district }}</td>
+        <td>{{ m.state }}</td>
+        <td style="color:#00d4ff; font-weight:600;">{{ m.pin }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="no-data">No members registered yet.</p>
+  {% endif %}
+</div>
+
+<!-- Image Preview Modal -->
+<div id="imageModal" class="modal-overlay" onclick="if(event.target===this)closeImageModal()">
+  <div class="image-modal-inner">
+    <img id="modalImage" src="" alt="Preview">
+    <button class="img-close-btn" onclick="closeImageModal()">&#x2715;</button>
+  </div>
+</div>
+
+<script>
+  function openImageModal(src) {
+    document.getElementById('modalImage').src = src;
+    document.getElementById('imageModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeImageModal() {
+    document.getElementById('imageModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeImageModal();
+  });
+</script>
+
+{% include 'agentfooter.html' %}
+</body>
+</html>

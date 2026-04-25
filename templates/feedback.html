@@ -1,0 +1,143 @@
+{% include 'adminheader.html' %}
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #003366 0%, #001b3a 100%);
+            margin: 0;
+            padding: 0;
+            color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        /* 1. Translucent Sticky Header */
+        #header {
+            background: rgba(0, 27, 58, 0.75) !important;
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2) !important;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* 2. Glassmorphism Dashboard Container */
+        .dashboard-container {
+            width: 95%;
+            max-width: 1100px;
+            margin: 60px auto;
+            /* Slightly more opaque glass to support dark text visibility */
+            background: rgba(255, 255, 255, 0.12); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            text-align: center;
+            color: #00d4ff; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: rgba(0, 51, 102, 0.8); /* Deep Blue Header */
+            color: #ffffff;
+            padding: 15px;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-align: left;
+            border-bottom: 2px solid #00d4ff;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            color: #001b3a; /* General text is dark for readability */
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        /* Member ID Highlight */
+        .member-id {
+            color: #0059b3;
+            font-weight: 700;
+        }
+
+        /* DARK DATE COLOR */
+        .date-text {
+            color: #000c1a !important; /* Deepest Midnight Blue */
+            font-weight: 600;
+        }
+
+        .review-text {
+            color: #1a1a1a;
+            font-style: italic;
+        }
+
+        .stars {
+            color: #ebab09; /* Bronze/Gold for contrast */
+            font-weight: bold;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div style="padding-top: 20px;">
+        <h2>Ecosystem Feedback Portal</h2>
+    </div>
+
+    
+
+    <div class="dashboard-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>User Review</th>
+                    <th>System Rating</th>
+                    <th>Submission Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in feedback %}
+                <tr>
+                    <td class="member-id">{{i.MEMBER.name}}</td>
+                    <td class="review-text">"{{i.review}}"</td>
+                    <td class="stars">
+                        {{ i.rating }} ⭐
+                    </td>
+                    <td class="date-text">{{ i.date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 30px; color: #001b3a;">
+                        No system feedback has been submitted yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'adminfooter.html' %}
+</body>

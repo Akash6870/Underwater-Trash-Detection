@@ -1,0 +1,121 @@
+<head>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Consistent deep-sea gradient */
+            background: linear-gradient(135deg, #001b3a 0%, #003366 100%);
+            height: 100vh;
+            margin: 0;
+            color: #f8f9fa;
+        }
+
+        .login-box {
+            /* Glassmorphism effect to match the registration container */
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 128, 128, 0.37);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 100px; /* Adjust based on your header height */
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d4ff; /* Aqua highlight */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: rgba(0, 27, 58, 0.8);
+            border: 1px solid #008080;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background-color: #008080; /* Marine Teal */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-box button:hover {
+            background-color: #00d4ff;
+            color: #001b3a;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .para {
+            text-align: center;
+            margin-top: 20px !important;
+            font-size: 14px;
+            color: #b0c4de !important; /* Steel Blue */
+        }
+
+        .login-box a {
+            text-decoration: none;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .login-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* Message Styling */
+        .green { color: #2ecc71; font-weight: bold; }
+        .red { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+
+{% include 'publicheader.html' %}
+
+<body>
+<center>
+    <div class="login-box">
+        {% if messages %}
+            {% for message in messages %}
+                <p class="{% if message.tags == 'success' %}green {% else %} red {% endif %}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        
+        <h2>Access Portal</h2>
+        
+        <form action="#" method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        
+        <p class="para">Contributing to a cleaner ocean? <a href="{% url 'member_register' %}">Join us today</a></p>
+    </div>
+</center>
+
+<br><br><br><br><br><br>
+{% include 'publicfooter.html' %}
+</body>

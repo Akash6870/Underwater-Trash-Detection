@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - Marine Monitor</title>
+  
+  <link href="/static/common/assets/img/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="/static/common/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/common/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/common/assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* --- UNDERWATER THEMED LOGOUT MODAL --- */
+    .logout-overlay {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 20, 40, 0.85); /* Deep trench blue */
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .marine-modal {
+      position: relative;
+      background: rgba(0, 51, 102, 0.4); /* Translucent sea blue */
+      margin: 15% auto;
+      padding: 30px;
+      border: 1px solid rgba(0, 212, 255, 0.3); /* Cyan reef glow */
+      width: 90%;
+      max-width: 400px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+      animation: submarine-float 3s ease-in-out infinite;
+    }
+
+    @keyframes submarine-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .marine-modal h4 {
+      color: #00d4ff; /* Cyan bioluminescence */
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .marine-modal p {
+      color: #f8f9fa;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .marine-btn-group {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .btn-surface {
+      background: transparent;
+      border: 1px solid #00d4ff;
+      color: #00d4ff;
+      padding: 10px 25px;
+      border-radius: 50px;
+      transition: 0.3s;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-surface:hover {
+      background: rgba(0, 212, 255, 0.1);
+      color: #00d4ff;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-dive-out {
+      background: #00d4ff;
+      color: #001b3a !important;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-dive-out:hover {
+      background: #ffffff;
+      box-shadow: 0 0 20px #00d4ff;
+    }
+
+    /* Original Logout Link Style */
+    .logout-link {
+      color: #00d4ff !important;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'member' %}">Home</a></li>
+          <li><a href="{% url 'view_memberprofile' %}">Profile</a></li>
+          <li><a href="{% url 'memberviewagents' %}">Agents</a></li>
+          <li><a href="{% url 'membertrashdetection' %}">Detect</a></li>
+          <li><a href="{% url 'member_complaint' %}">Complaint</a></li>
+          <li><a href="{% url 'member_feedback' %}">Feedback</a></li>
+          <li><a href="{% url 'memberviewrequests' %}">View</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="javascript:void(0);" onclick="toggleMarineModal(true)" class="logout-link">Logout</a>
+      </div>
+
+    </div>
+  </header>
+
+  <div id="marineLogoutModal" class="logout-overlay" onclick="toggleMarineModal(false)">
+    <div class="marine-modal" onclick="event.stopPropagation()">
+        <i class="bi bi-water" style="font-size: 2rem; color: #00d4ff;"></i>
+        <h4>Ready to Surface?</h4>
+        <p>Your current underwater surveillance session will be terminated.</p>
+        
+        <div class="marine-btn-group">
+          <button class="btn-surface" onclick="toggleMarineModal(false)">Stay Submerged</button>
+          <a href="{% url 'logout' %}" class="btn-dive-out">Surface (Logout)</a>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMarineModal(show) {
+      const modal = document.getElementById('marineLogoutModal');
+      modal.style.display = show ? 'block' : 'none';
+    }
+
+    // Close on 'Esc' key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "Escape") toggleMarineModal(false);
+    });
+  </script>
+
+</body>
+</html>

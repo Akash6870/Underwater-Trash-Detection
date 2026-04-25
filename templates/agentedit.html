@@ -1,0 +1,150 @@
+{% include 'adminheader.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Edit Agent</title>
+    <style>
+        body {
+            background-color: #f8f9fc; /* Light grey background */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* The Centering Magic */
+        form {
+            max-width: 500px;
+            margin: 50px auto; /* Centers the form horizontally */
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15); /* Modern shadow */
+            border: 1px solid #e3e6f0;
+        }
+
+        h1 {
+            color: #4e73df; /* Admin Blue */
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Label Styling */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #4e4e4e;
+            font-size: 0.85rem;
+        }
+
+        /* Input Styling */
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #d1d3e2;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: #6e707e;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        /* Gender Radio Buttons */
+        .gender-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #6e707e;
+        }
+
+        /* Submit Button */
+        input[type="submit"] {
+            width: 100%;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2e59d9;
+        }
+          /* Message styling */
+.green { color: #00ff88; font-weight: bold; text-align: center; }
+.red { color: #ff4d4d; font-weight: bold; text-align: center; }
+
+    </style>
+</head>
+<body>
+
+  {% if messages %}
+        {% for message in messages %}
+            <p class="{% if message.tags == 'success' %}green {% else %} red {% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <h1>Edit Details</h1>
+
+        <label>Name</label>
+        <input type="text" value="{{b.name}}" name="Name" placeholder="Enter Name" required>
+
+        <label>Gender</label>
+        <div class="gender-container">
+            <span><input type="radio" name="gender" value="Male"> Male</span>
+            <span><input type="radio" name="gender" value="Female"> Female</span>
+            <span><input type="radio" name="gender" value="Other"> Other</span>
+        </div>
+
+        <label>Date of Birth</label>
+        <input type="date" value="{{b.dob}}" id="dob" name="dob" max="2026-01-08" required>
+
+        <label>Email</label>
+        <input type="text" value="{{b.email}}" name="Email" id="Email" placeholder="Enter Email" required>
+
+        <label>Phone</label>
+        <input type="tel" value="{{b.phone}}" name="phone" id="phone" placeholder="Enter phone No" required>
+
+        <label>Upload Photo</label>
+        <input type="file" name="photo" id="photo" required>
+
+        <label>Place</label>
+        <input type="text" value="{{b.place}}" name="Place" id="Place" placeholder="Enter place" required>
+
+        <label>District</label>
+        <input type="text" value="{{b.district}}" name="District" id="District" placeholder="Enter District" required>
+
+        <label>State</label>
+        <input type="text" value="{{b.state}}" name="State" id="State" placeholder="Enter State" required>
+
+        <label>Pin</label>
+        <input type="number" value="{{b.pin}}" name="Pin" placeholder="Enter Pincode" required>
+
+        <input type="submit" value="Update Profile">
+    </form>
+
+</body>
+</html>
+    {% include 'adminfooter.html' %}

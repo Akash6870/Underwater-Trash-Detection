@@ -1,0 +1,173 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Member Complaints | DeepClean AI</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Consistent Marine Gradient */
+            background: linear-gradient(135deg, #001b3a 0%, #003366 100%);
+            color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 550px;
+            margin: 60px auto;
+            /* Glassmorphism effect consistent with Profile/Login */
+            background: rgba(255, 255, 255, 0.05);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 128, 128, 0.37);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00d4ff; /* Aqua Accent */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+            color: #b0c4de; /* Steel Blue Labels */
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #008080;
+            background: rgba(0, 27, 58, 0.8);
+            color: white;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            /* Alert Red for issues, but styled to fit marine dark mode */
+            background: #d9534f; 
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #c9302c;
+            box-shadow: 0 0 15px rgba(217, 83, 79, 0.4);
+        }
+
+        /* Styling for the history of complaints */
+        .status-box {
+            margin-top: 25px;
+            background: rgba(0, 128, 128, 0.15); /* Subtle Teal tint */
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .status-box p {
+            margin: 8px 0;
+            color: #f8f9fa;
+        }
+
+        .status-box strong {
+            color: #00d4ff;
+        }
+
+        .date-label {
+            font-size: 0.85rem;
+            color: #b0c4de !important;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Message Alerts */
+        .green { color: #2ecc71; text-align: center; font-weight: bold; }
+        .red { color: #e74c3c; text-align: center; font-weight: bold; }
+
+        h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #00d4ff; /* Aqua highlight [cite: 13, 20] */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #008080, #00d4ff, #008080, transparent);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+    </style>
+</head>
+
+{% include 'memberheader.html' %}
+
+<body>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{% if message.tags == 'success' %}green {% else %} red {% endif %}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="container">
+        <h2>Register Complaint</h2>
+
+        <form action="#" method="post">
+            {% csrf_token %}
+            <label>Complaint Details</label>
+            <textarea name="complaint" placeholder="Describe the issue (e.g., detection errors, agent responsiveness)..." required></textarea>
+
+            <input type="hidden" name="date" value="2026-01-23">
+            <input type="hidden" name="status" value="Pending">
+
+            <button type="submit">Submit Complaint</button>
+        </form>
+
+        <h3 style="margin-top: 40px; text-align: center; color: #b0c4de; font-size: 1.2rem;">Recent History</h3>
+
+        {% for i in a %}
+        <div class="status-box">
+            <p><strong>Complaint:</strong> {{ i.Complaint }}</p>
+            <p><strong>Reply:</strong> {{ i.reply|default:"Awaiting response from administrator..." }}</p>
+            <span class="date-label">Submitted on: {{ i.date }}</span>
+        </div>
+        {% empty %}
+        <p style="text-align: center; color: #b0c4de; margin-top: 20px;">No complaints filed yet.</p>
+        {% endfor %}
+    </div>
+
+{% include 'memberfooter.html' %}
+</body>

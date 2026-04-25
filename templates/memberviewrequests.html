@@ -1,0 +1,416 @@
+{% include 'memberheader.html' %}
+<head>
+  <title>My Uploads | DeepClean AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #001b3a 0%, #003366 100%);
+      margin: 0;
+      padding: 80px 0 40px;
+      color: #f8f9fa;
+      min-height: 100vh;
+    }
+    h2 {
+      text-align: center;
+      color: #00d4ff;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(0,212,255,0.3);
+    }
+    .section-label {
+      text-align: center;
+      color: #8899aa;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+    .msg-success { color: #2ecc71; font-weight: bold; text-align: center; margin-bottom: 16px; }
+    .msg-error   { color: #e74c3c; font-weight: bold; text-align: center; margin-bottom: 16px; }
+
+    table {
+      width: 90%;
+      margin: 0 auto 50px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 8px 32px rgba(0,128,128,0.3);
+    }
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0,128,128,0.2);
+    }
+    th {
+      background: rgba(0,128,128,0.8);
+      color: white;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    th:first-child { border-radius: 15px 0 0 0; }
+    th:last-child  { border-radius: 0 15px 0 0; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0,212,255,0.04); transition: 0.3s; }
+
+    img.thumb {
+      width: 70px; height: 70px;
+      border-radius: 8px;
+      border: 2px solid #00d4ff;
+      cursor: pointer;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    img.thumb:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(0,212,255,0.5); }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+    .accepted      { background: #28a745; }
+    .rejected      { background: #dc3545; }
+    .pending       { background: #ffc107; color: #1a1a1a; }
+    .collected     { background: #008080; border: 1px solid #00d4ff; }
+    .not-collected { background: rgba(255,255,255,0.1); color: #b0c4de; border: 1px solid rgba(255,255,255,0.2); }
+
+    .btn-send {
+      padding: 8px 18px;
+      border: none;
+      background: #00d4ff;
+      color: #001b3a;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-send:hover { background: #fff; box-shadow: 0 0 14px #00d4ff; }
+
+    /* ══ MODAL OVERLAY ══
+       z-index 99999 beats any navbar / header
+       Both modals reuse this class              */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.80);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.active { display: flex !important; }
+
+    /* Agent selection box */
+    .modal-box {
+      background: #012244;
+      border: 1px solid rgba(0,212,255,0.4);
+      border-radius: 20px;
+      padding: 36px;
+      width: 400px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .modal-box h3 {
+      color: #00d4ff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      margin: 0 0 20px;
+      text-align: center;
+    }
+
+    .agent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .agent-list::-webkit-scrollbar { width: 4px; }
+    .agent-list::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.35); border-radius: 4px; }
+
+    .agent-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .agent-card:hover {
+      border-color: rgba(0,212,255,0.55);
+      background: rgba(0,212,255,0.08);
+    }
+    .agent-card:has(input[type="radio"]:checked) {
+      border-color: #00d4ff;
+      background: rgba(0,212,255,0.13);
+    }
+    .agent-card input[type="radio"] {
+      accent-color: #00d4ff;
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .agent-name { font-weight: 600; font-size: 0.9rem; color: #f8f9fa; }
+    .agent-meta { font-size: 0.75rem; color: #8899aa; margin-top: 2px; }
+    .agent-photo {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(0,212,255,0.45);
+      flex-shrink: 0;
+    }
+    .agent-photo-placeholder {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(0,212,255,0.12);
+      border: 2px solid rgba(0,212,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    .btn-confirm {
+      width: 100%; padding: 13px;
+      border: none; background: #00d4ff; color: #001b3a;
+      font-weight: 700; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 1.5px; border-radius: 50px; cursor: pointer;
+      transition: 0.25s; font-family: 'Poppins', sans-serif;
+      margin-bottom: 10px;
+    }
+    .btn-confirm:hover { background: #fff; box-shadow: 0 0 20px rgba(0,212,255,0.6); }
+
+    .btn-cancel {
+      width: 100%; padding: 10px;
+      border: 1px solid rgba(255,255,255,0.2); background: transparent;
+      color: #8899aa; font-size: 12px; border-radius: 50px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; transition: 0.2s;
+    }
+    .btn-cancel:hover { border-color: #e74c3c; color: #e74c3c; }
+
+    /* Image preview */
+    .image-modal-inner {
+      position: relative;
+      display: inline-block;
+      animation: imgPop 0.22s ease;
+    }
+    @keyframes imgPop {
+      from { transform: scale(0.82); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+    #modalImage {
+      max-width: 88vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 2px solid #00d4ff;
+      display: block;
+      box-shadow: 0 0 50px rgba(0,212,255,0.2);
+    }
+    .img-close-btn {
+      position: absolute;
+      top: -13px; right: -13px;
+      background: #00d4ff; color: #001b3a;
+      border: none; border-radius: 50%;
+      width: 30px; height: 30px;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; line-height: 30px;
+      text-align: center; transition: 0.2s;
+      font-family: 'Poppins', sans-serif; padding: 0;
+    }
+    .img-close-btn:hover { background: #fff; transform: scale(1.12); }
+  </style>
+</head>
+
+<body>
+
+{% if messages %}
+  <div style="padding-top: 20px;">
+    {% for message in messages %}
+      <p class="{% if message.tags == 'success' %}msg-success{% else %}msg-error{% endif %}">{{ message }}</p>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- ── SCAN HISTORY TABLE ── -->
+<h2>Scan History</h2>
+<p class="section-label">Your uploaded scans and detection results</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Detection Result</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in trashes %}
+    <tr>
+      <td>
+        {% if t.file %}
+          <img class="thumb" src="{{ t.file.url }}" onclick="openImageModal(this.src)" title="Click to preview">
+        {% else %}
+          <span style="color:#555;">—</span>
+        {% endif %}
+      </td>
+      <td style="color:#b0c4de; font-size:13px;">{{ t.result }}</td>
+    <td>
+  {% if t.result != "No waste detected" %}
+    {% if t.file.name in sent_files %}
+      <span class="badge collected">Requested</span>
+    {% else %}
+      <button class="btn-send" type="button" onclick="openAgentModal({{ t.id }})">Send Request</button>
+    {% endif %}
+  {% else %}
+    <span style="color:#555; font-size:12px;">—</span>
+  {% endif %}
+</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- ── DEBRIS REPORT LOG TABLE ── -->
+<h2>Debris Report Log</h2>
+<p class="section-label">Requests sent to agents</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Description</th>
+      <th>Evidence</th>
+      <th>Assigned Agent</th>
+      <th>Location</th>
+      <th>Review Status</th>
+      <th>Restoration Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in requests %}
+    <tr>
+      <td style="color:#b0c4de; font-size:13px;">{{ i.description }}</td>
+      <td>
+        {% if i.file %}
+          <img class="thumb" src="{{ i.file.url }}" onclick="openImageModal(this.src)" title="Click to preview">
+        {% else %}
+          <span style="color:#555;">No File</span>
+        {% endif %}
+      </td>
+      <td style="font-weight:600;">{{ i.AGENT.name }}</td>
+      <td>{{ i.AGENT.place }}</td>
+      <td>
+        <span class="badge {% if i.status|lower == 'accepted' %}accepted{% elif i.status|lower == 'rejected' %}rejected{% else %}pending{% endif %}">
+          {{ i.status|title }}
+        </span>
+      </td>
+      <td>
+        <span class="badge {% if i.collected_status|lower == 'collected' %}collected{% elif i.collected_status|lower == 'not collected' %}not-collected{% else %}pending{% endif %}">
+          {{ i.collected_status|title }}
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<!-- ══════════════════════════════
+     IMAGE PREVIEW MODAL
+     Outside all tables / wrappers
+══════════════════════════════ -->
+<div id="imageModal" class="modal-overlay" onclick="if(event.target===this)closeImageModal()">
+  <div class="image-modal-inner">
+    <img id="modalImage" src="" alt="Preview">
+    <button class="img-close-btn" onclick="closeImageModal()">&#x2715;</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════
+     AGENT SELECTION MODAL
+     Outside all tables / wrappers
+══════════════════════════════ -->
+<div id="agentModal" class="modal-overlay" onclick="if(event.target===this)closeAgentModal()">
+  <div class="modal-box">
+    <h3>Select Agent</h3>
+    <form method="POST" id="requestForm">
+      {% csrf_token %}
+      <div class="agent-list">
+        {% for agent in agents %}
+        <label class="agent-card" for="agent_{{ agent.id }}">
+          <input type="radio" name="agent" id="agent_{{ agent.id }}" value="{{ agent.id }}" required>
+          {% if agent.photo %}
+            <img src="{{ agent.photo.url }}" class="agent-photo" alt="{{ agent.name }}">
+          {% else %}
+            <div class="agent-photo-placeholder">&#128100;</div>
+          {% endif %}
+          <div>
+            <div class="agent-name">{{ agent.name }}</div>
+            <div class="agent-meta">{{ agent.place }}, {{ agent.district }}</div>
+          </div>
+        </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn-confirm">Send Request</button>
+      <button type="button" class="btn-cancel" onclick="closeAgentModal()">Cancel</button>
+    </form>
+  </div>
+</div>
+
+
+<script>
+  /* ── Agent Modal ── */
+  function openAgentModal(trashId) {
+    document.getElementById('requestForm').action = '/member/send-request/' + trashId + '/';
+    document.getElementById('agentModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAgentModal() {
+    document.getElementById('agentModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  /* ── Image Preview Modal ── */
+  function openImageModal(src) {
+    document.getElementById('modalImage').src = src;
+    document.getElementById('imageModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeImageModal() {
+    document.getElementById('imageModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  /* Escape closes whichever modal is open */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { closeAgentModal(); closeImageModal(); }
+  });
+</script>
+
+{% include 'memberfooter.html' %}
+</body>
+</html>

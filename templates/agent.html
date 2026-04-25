@@ -1,0 +1,80 @@
+{% include 'agentheader.html' %}
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="hero-content">
+              <h1 data-aos="fade-up" data-aos-delay="200">Hello, Welcome <span >Collection Agent</span></h1>
+              <h2 data-aos="fade-up" data-aos-delay="300">You can <span class="typed" data-typed-items="Protect Marine Life, Monitor Pollution Trends, Manage Cleanup Requests, Analyze AI Detection Data"></span></h2>
+              <p data-aos="fade-up" data-aos-delay="400">Our agents bridge the gap between AI detection and physical restoration by managing the removal of pollutants like plastics, metals, and glass. By responding to member requests and leveraging real-time data, we ensure that deep learning insights lead to a safer, cleaner, and more sustainable underwater environment.</p>
+              <div class="hero-actions" data-aos="fade-up" data-aos-delay="500">
+                <a href="{% url 'viewmember' %}" class="btn btn-primary">View Members</a>
+                <a href="{% url 'agentviewtrash' %}" class="btn btn-outline">Verify Trash</a>
+              </div>
+              <div class="social-links" data-aos="fade-up" data-aos-delay="600">
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-github"></i></a>
+                <a href="#"><i class="bi bi-dribbble"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="hero-image" data-aos="zoom-in" data-aos-delay="300">
+              <div class="image-wrapper">
+                <img src="/static/common/assets/img/profile/Gemini_Generated_Image_zcyup5zcyup5zcyu.png" alt="Sarah Mitchell" class="img-fluid">
+                <div class="floating-elements">
+                  <div class="floating-card design" data-aos="fade-left" data-aos-delay="700">
+                    <i class="bi bi-palette"></i>
+                    <span>Dataset</span>
+                  </div>
+                  <div class="floating-card code" data-aos="fade-right" data-aos-delay="800">
+                    <i class="bi bi-code-slash"></i>
+                    <span>YOLO</span>
+                  </div>
+                  <div class="floating-card creativity" data-aos="fade-up" data-aos-delay="900">
+                    <i class="bi bi-lightbulb"></i>
+                    <span>Ideas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+  </main>
+
+  
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="/static/common/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/common/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/common/assets/vendor/aos/aos.js"></script>
+  <script src="/static/common/assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="/static/common/assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="/static/common/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/common/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="/static/common/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/common/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/static/common/assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="/static/common/assets/js/main.js"></script>
+
+{% include 'agentfooter.html' %}

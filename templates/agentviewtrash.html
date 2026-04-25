@@ -1,0 +1,274 @@
+{% include 'agentheader.html' %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trash Requests</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #003366 0%, #001b3a 100%);
+      color: #f8f9fa;
+      margin: 0;
+      min-height: 100vh;
+      padding-top: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+      color: #00d4ff;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-shadow: 0 0 15px rgba(0,212,255,0.4);
+    }
+    .section-label {
+      text-align: center;
+      color: #8899aa;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+    .msg-success { color: #2ecc71; font-weight: bold; text-align: center; margin-bottom: 16px; }
+    .msg-error   { color: #e74c3c; font-weight: bold; text-align: center; margin-bottom: 16px; }
+    .msg-info    { color: #00d4ff; font-weight: bold; text-align: center; margin-bottom: 16px; }
+    .msg-warning { color: #ffc107; font-weight: bold; text-align: center; margin-bottom: 16px; }
+
+    table {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      border: 1px solid rgba(0,212,255,0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    th {
+      background: rgba(0,51,102,0.8);
+      color: #00d4ff;
+      padding: 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 2px solid #00d4ff;
+    }
+    td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+      color: #e0e0e0;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0,212,255,0.06); transition: 0.3s; }
+
+    img.thumb {
+      width: 80px; height: 65px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #00d4ff;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    img.thumb:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(0,212,255,0.5); }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+    .accepted      { background: #28a745; }
+    .rejected      { background: #dc3545; }
+    .pending       { background: #ffc107; color: #1a1a1a; }
+    .collected     { background: #008080; border: 1px solid #00d4ff; }
+    .not-collected { background: rgba(255,255,255,0.1); color: #b0c4de; border: 1px solid rgba(255,255,255,0.2); }
+
+    .btn {
+      padding: 7px 14px;
+      border: none;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+      display: inline-block;
+      margin: 3px;
+      text-decoration: none;
+    }
+    .btn-detect   { background: #00d4ff; color: #001b3a; }
+    .btn-detect:hover { background: #fff; box-shadow: 0 0 12px #00d4ff; }
+    .btn-accept   { background: #28a745; color: #fff; }
+    .btn-accept:hover { background: #34d058; box-shadow: 0 0 12px rgba(40,167,69,0.6); }
+    .btn-reject   { background: #dc3545; color: #fff; }
+    .btn-reject:hover { background: #ff4d5e; box-shadow: 0 0 12px rgba(220,53,69,0.6); }
+    .btn-collect  { background: #008080; color: #fff; border: 1px solid #00d4ff; }
+    .btn-collect:hover { background: #00a0a0; box-shadow: 0 0 12px rgba(0,212,255,0.5); }
+
+    .no-requests {
+      text-align: center;
+      font-style: italic;
+      color: #a0a0a0;
+      margin-top: 50px;
+      font-size: 1.1rem;
+    }
+
+    /* Image preview modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.85);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .image-modal-inner { position: relative; display: inline-block; }
+    #modalImage {
+      max-width: 88vw; max-height: 82vh;
+      border-radius: 14px;
+      border: 2px solid #00d4ff;
+      display: block;
+      box-shadow: 0 0 50px rgba(0,212,255,0.2);
+    }
+    .img-close-btn {
+      position: absolute;
+      top: -13px; right: -13px;
+      background: #00d4ff; color: #001b3a;
+      border: none; border-radius: 50%;
+      width: 30px; height: 30px;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; line-height: 30px;
+      text-align: center;
+    }
+    .img-close-btn:hover { background: #fff; }
+  </style>
+</head>
+<body>
+
+{% if messages %}
+  <div style="padding-top: 20px;">
+    {% for message in messages %}
+      <p class="
+        {% if message.tags == 'success' %}msg-success
+        {% elif message.tags == 'error' %}msg-error
+        {% elif message.tags == 'warning' %}msg-warning
+        {% else %}msg-info{% endif %}">
+        {{ message }}
+      </p>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<h2>Trash Requests</h2>
+<p class="section-label">Assigned waste collection requests</p>
+
+{% if requests %}
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center;">Member</th>
+      <th style="text-align: center;">Description</th>
+      <th style="text-align: center;">Image</th>
+      <th style="text-align: center;">Review Status</th>
+      <th style="text-align: center;">Collection Status</th>
+      <th style="text-align: center;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in requests %}
+    <tr>
+      <td style="font-weight:600;">{{ i.MEMBER.name }}</td>
+      <td style="font-style:italic; color:#b0c4de;">{{ i.description }}</td>
+      <td>
+        {% if i.file %}
+          <img class="thumb" src="{{ i.file.url }}" onclick="openImageModal(this.src)" title="Click to preview">
+        {% else %}
+          <span style="color:#555;">No Image</span>
+        {% endif %}
+      </td>
+
+      <!-- Review Status Badge -->
+      <td>
+        <span class="badge
+          {% if i.status == 'accepted' %}accepted
+          {% elif i.status == 'rejected' %}rejected
+          {% else %}pending{% endif %}">
+          {{ i.status|title }}
+        </span>
+      </td>
+
+      <!-- Collection Status Badge -->
+      <td>
+        <span class="badge
+          {% if i.collected_status == 'collected' %}collected
+          {% else %}not-collected{% endif %}">
+          {{ i.collected_status|title }}
+        </span>
+      </td>
+
+      <!-- Actions -->
+      <td>
+        <!-- DETECT button — always available -->
+        <a href="{% url 'agent_detect' i.id %}" class="btn btn-detect">Detect</a>
+
+        <!-- ACCEPT / REJECT — only when pending -->
+        {% if i.status == 'pending' %}
+          <a href="{% url 'agent_accept_request' i.id %}" class="btn btn-accept">Accept</a>
+          <a href="{% url 'agent_reject_request' i.id %}" class="btn btn-reject">Reject</a>
+
+        <!-- COLLECTED — only when accepted and not yet collected -->
+        {% elif i.status == 'accepted' and i.collected_status != 'collected' %}
+          <a href="{% url 'agent_mark_collected' i.id %}" class="btn btn-collect">Collected</a>
+
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="no-requests">No requests assigned to you yet.</p>
+{% endif %}
+
+<!-- Image Preview Modal -->
+<div id="imageModal" class="modal-overlay" onclick="if(event.target===this)closeImageModal()">
+  <div class="image-modal-inner">
+    <img id="modalImage" src="" alt="Preview">
+    <button class="img-close-btn" onclick="closeImageModal()">&#x2715;</button>
+  </div>
+</div>
+
+<script>
+  function openImageModal(src) {
+    document.getElementById('modalImage').src = src;
+    document.getElementById('imageModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeImageModal() {
+    document.getElementById('imageModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeImageModal();
+  });
+</script>
+
+{% include 'agentfooter.html' %}
+</body>
+</html>

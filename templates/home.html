@@ -1,0 +1,81 @@
+{% include 'publicheader.html' %}
+
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="hero-content">
+              <h1 data-aos="fade-up" data-aos-delay="200">Restoring the <span class="highlight">Blue Horizon</span></h1>
+              <h2 data-aos="fade-up" data-aos-delay="300">Advanced AI for a <span class="typed" data-typed-items="Cleaner Ocean, Debris-Free Depth, Thriving Ecosystem"></span></h2>
+              <p data-aos="fade-up" data-aos-delay="400">Our mission is to combat the critical threat of marine pollution by automating the detection and classification of all underwater trash. By leveraging deep learning and advanced image preprocessing, we provide a scalable solution to identify diverse debris—from plastics to metals and glass—ensuring the protection of aquatic life and the restoration of marine ecosystems.</p>
+              <div class="hero-actions" data-aos="fade-up" data-aos-delay="500">
+                <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+                <a href="{% url 'member_register' %}" class="btn btn-outline">Register</a>
+              </div>
+              <div class="social-links" data-aos="fade-up" data-aos-delay="600">
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-github"></i></a>
+                <a href="#"><i class="bi bi-dribbble"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="hero-image" data-aos="zoom-in" data-aos-delay="300">
+              <div class="image-wrapper">
+                <img src="/static/common/assets/img/profile/Gemini_Generated_Image_cgihscgihscgihsc.png" alt="Sarah Mitchell" class="img-fluid" style="height: 400px; width: 1000px;">
+                <div class="floating-elements">
+                  <div class="floating-card design" data-aos="fade-left" data-aos-delay="700">
+                    <i class="bi bi-palette"></i>
+                    <span>Design</span>
+                  </div>
+                  <div class="floating-card code" data-aos="fade-right" data-aos-delay="800">
+                    <i class="bi bi-code-slash"></i>
+                    <span>Code</span>
+                  </div>
+                  <div class="floating-card creativity" data-aos="fade-up" data-aos-delay="900">
+                    <i class="bi bi-lightbulb"></i>
+                    <span>Ideas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+  </main>
+
+  
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="/static/common/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/common/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/common/assets/vendor/aos/aos.js"></script>
+  <script src="/static/common/assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="/static/common/assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="/static/common/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/common/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="/static/common/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/common/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/static/common/assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="/static/common/assets/js/main.js"></script>
+
+{% include 'publicfooter.html' %}
